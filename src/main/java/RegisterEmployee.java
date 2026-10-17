@@ -22,12 +22,26 @@ public class RegisterEmployee extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		// Only an authenticated ADMIN may open the registration form.
+		HttpSession session = request.getSession(false);
+		if (!isAdmin(session)) {
+			response.sendRedirect("login.jsp?error=" + url("Please login as an administrator."));
+			return;
+		}
 		request.getRequestDispatcher("adminRegisterEmployee.jsp").forward(request, response);
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		// Only an authenticated ADMIN may create accounts. Without this check
+		// anyone on the internet could POST here and register their own account.
+		HttpSession session = request.getSession(false);
+		if (!isAdmin(session)) {
+			response.sendRedirect("login.jsp?error=" + url("Please login as an administrator."));
+			return;
+		}
+
 		try {
 			// 1. Setup User Bean
 			User newUser = new User();
@@ -110,6 +124,11 @@ public class RegisterEmployee extends HttpServlet {
 				lbDAO.initializeNewEmployeeBalances(empId, localHireDate, gender);
 			}
 		}
+	}
+
+	/** An ADMIN session is required for every operation on this servlet. */
+	private boolean isAdmin(HttpSession session) {
+		return session != null && "ADMIN".equalsIgnoreCase(String.valueOf(session.getAttribute("role")));
 	}
 
 	private String url(String s) {
