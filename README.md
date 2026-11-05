@@ -315,16 +315,6 @@ The project follows the **MVC (Model–View–Controller)** architecture:
 | Data Access | DAO Classes |
 | Database | Oracle Database |
 
----
-
-## 👨‍💻 Developed By
-
-**Muhammad Ammar Syaathir Bin Abd Rahim**
-
-Bachelor of Information Systems (Hons.) Information Systems Engineering
-Universiti Teknologi MARA (UiTM)
-
----
 
 ## 📄 License
 
